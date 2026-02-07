@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Based USA - Bringing Freedom Onchain</title>
+  <meta name="description" content="Based USA ($USA) - The People's Token on the Base Blockchain. Bringing freedom onchain. 100% of merch profits go to Veterans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #0a0e27;
+      --dark-blue: #0d1333;
+      --mid-blue: #131a45;
+      --accent-blue: #1e90ff;
+      --accent-red: #e31b23;
+      --accent-white: #f0f0f0;
+      --gold: #ffd700;
+      --star-white: #ffffff;
+      --glow-blue: rgba(30, 144, 255, 0.4);
+      --glow-red: rgba(227, 27, 35, 0.4);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--accent-white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== STARS BACKGROUND ===== */
+    .stars-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 15% 50%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 45% 60%, rgba(255,255,255,0.4), transparent);
+    }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 14, 39, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(30, 144, 255, 0.15);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+    }
+    .nav-logo .flag { font-size: 2rem; }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .nav-links a:hover {
+      color: var(--accent-blue);
+      text-shadow: 0 0 20px var(--glow-blue);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent-red), #ff4444);
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      color: white !important;
+      text-shadow: none !important;
+      transition: transform 0.3s, box-shadow 0.3s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 5px 25px var(--glow-red) !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 50% 30%, rgba(30,144,255,0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 30% 70%, rgba(227,27,35,0.06) 0%, transparent 40%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+    @keyframes heroGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(2%, -2%) scale(1.05); }
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(30, 144, 255, 0.1);
+      border: 1px solid rgba(30, 144, 255, 0.3);
+      border-radius: 50px;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent-blue);
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: #00ff88;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.95;
+      letter-spacing: 5px;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    .hero h1 .usa {
+      background: linear-gradient(135deg, var(--star-white) 0%, var(--accent-blue) 40%, var(--star-white) 50%, var(--accent-red) 70%, var(--star-white) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-tagline {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.2rem, 3vw, 2.2rem);
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+    .hero-socials {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+    .hero-socials a {
+      width: 56px; height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 1.4rem;
+      transition: all 0.3s;
+    }
+    .hero-socials a:hover {
+      background: rgba(30, 144, 255, 0.15);
+      border-color: var(--accent-blue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px var(--glow-blue);
+    }
+    .hero-socials a svg { width: 24px; height: 24px; fill: white; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== DONATION STATS ===== */
+    .donation-stats {
+      animation: fadeInUp 0.8s ease-out 0.8s both;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .donation-stats h3 {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.4rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1rem;
+    }
+    .stat-row {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .stat-value.usa-color { color: var(--accent-red); }
+    .stat-value.usd-color { color: var(--gold); }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.5);
+    }
+    .wallet-address {
+      margin-top: 2rem;
+      animation: fadeInUp 0.8s ease-out 1s both;
+    }
+    .wallet-address span {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .wallet-address code {
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.75rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      word-break: break-all;
+    }
+    .wallet-address code:hover {
+      background: rgba(30,144,255,0.1);
+      border-color: var(--accent-blue);
+    }
+    .copy-btn {
+      background: none; border: none;
+      color: var(--accent-blue);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0;
+      transition: transform 0.2s;
+    }
+    .copy-btn:hover { transform: scale(1.2); }
+
+    /* ===== SECTIONS COMMON ===== */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .section-header .accent-line {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-blue));
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(30,144,255,0.3), transparent);
+    }
+
+    /* ===== ROADMAP ===== */
+    #roadmap {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--dark-blue) 100%);
+    }
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+    .roadmap-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: linear-gradient(90deg, #00ff88, #00ff88 45%, var(--accent-blue) 45%, var(--accent-blue) 70%, rgba(255,255,255,0.15) 70%);
+      border-radius: 2px;
+    }
+    .phase-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      padding-top: 5rem;
+      position: relative;
+      transition: all 0.4s;
+    }
+    .phase-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(30,144,255,0.3);
+      transform: translateY(-5px);
+    }
+    .phase-icon {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 2;
+    }
+    .phase-card.completed .phase-icon {
+      background: linear-gradient(135deg, #00cc66, #00ff88);
+      box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+    }
+    .phase-card.in-progress .phase-icon {
+      background: linear-gradient(135deg, var(--accent-blue), #4da6ff);
+      box-shadow: 0 4px 20px var(--glow-blue);
+      animation: pulse 2s infinite;
+    }
+    .phase-card.upcoming .phase-icon {
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    .phase-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .phase-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .phase-card.completed .phase-title { color: #00ff88; }
+    .phase-card.in-progress .phase-title { color: var(--accent-blue); }
+    .phase-items {
+      list-style: none;
+    }
+    .phase-items li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      padding: 0.35rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .phase-items li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+    .phase-card.completed .phase-items li::before { background: #00ff88; }
+    .phase-card.in-progress .phase-items li::before { background: var(--accent-blue); }
+    .phase-status {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+    }
+    .phase-card.completed .phase-status {
+      background: rgba(0, 255, 136, 0.1);
+      color: #00ff88;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+    }
+    .phase-card.in-progress .phase-status {
+      background: rgba(30, 144, 255, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(30, 144, 255, 0.3);
+    }
+    .phase-card.upcoming .phase-status {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ===== DONATIONS ===== */
+    #donations {
+      background: var(--dark-blue);
+    }
+    .donations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .donation-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+    .donation-card:hover {
+      border-color: rgba(30,144,255,0.3);
+      transform: translateY(-3px);
+    }
+    .donation-org {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: var(--accent-blue);
+      margin-bottom: 0.5rem;
+    }
+    .donation-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: #00ff88;
+      margin-bottom: 0.75rem;
+    }
+    .donation-desc {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+    .donation-date {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    a.donation-card { display: block; cursor: pointer; }
+    .donation-link {
+      margin-top: 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .donation-card:hover .donation-link { color: #4da6ff; }
+
+    /* ===== TOKENOMICS ===== */
+    #tokenomics {
+      background: linear-gradient(180deg, var(--dark-blue) 0%, var(--navy) 100%);
+    }
+    .ca-display {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .ca-display label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: rgba(255,255,255,0.4);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .ca-display code {
+      font-size: clamp(0.75rem, 2vw, 1.1rem);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(30,144,255,0.2);
+      border-radius: 12px;
+      padding: 1rem 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      word-break: break-all;
+    }
+    .ca-display code:hover {
+      background: rgba(30,144,255,0.08);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 30px var(--glow-blue);
+    }
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .token-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .token-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 16px 16px 0 0;
+    }
+    .token-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-red), #ff6b6b); }
+    .token-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-blue), #4da6ff); }
+    .token-card:nth-child(3)::before { background: linear-gradient(90deg, #ff8c00, var(--gold)); }
+    .token-card:nth-child(4)::before { background: linear-gradient(90deg, #00cc66, #00ff88); }
+    .token-card:hover {
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    .token-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .token-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.5rem;
+    }
+    .token-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== HOW TO BUY ===== */
+    #how-to-buy {
+      background: var(--navy);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .step-card:hover {
+      border-color: rgba(30,144,255,0.3);
+      transform: translateY(-5px);
+    }
+    .step-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(30, 144, 255, 0.15);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      line-height: 1;
+    }
+    .step-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .step-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+    .step-desc code {
+      font-size: 0.7rem;
+      background: rgba(255,255,255,0.05);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      word-break: break-all;
+    }
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding: 0.75rem 2rem;
+      background: linear-gradient(135deg, var(--accent-blue), #4da6ff);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--glow-blue);
+    }
+
+    /* ===== MERCH ===== */
+    #merch {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--dark-blue) 100%);
+    }
+    .merch-banner {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 3rem;
+      overflow: hidden;
+    }
+    .merch-text {
+      flex: 1;
+    }
+    .merch-text h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 3px;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .merch-text h3 .highlight {
+      color: #00ff88;
+    }
+    .merch-text p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 2rem;
+    }
+    .shop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--accent-red), #ff4444);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .shop-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px var(--glow-red);
+    }
+    .merch-image {
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .merch-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      transition: transform 0.4s;
+    }
+    .merch-image img:hover {
+      transform: scale(1.03);
+    }
+    .shop-btn.disabled {
+      background: rgba(255,255,255,0.1);
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .shop-btn.disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ===== SOCIALS / TIKTOK ===== */
+    #socials {
+      background: var(--dark-blue);
+    }
+    .tiktok-embed-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      background: var(--dark-blue);
+    }
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .footer-socials a {
+      width: 48px; height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s;
+    }
+    .footer-socials a:hover {
+      background: rgba(30,144,255,0.15);
+      border-color: var(--accent-blue);
+      transform: translateY(-3px);
+    }
+    .footer-socials a svg { width: 20px; height: 20px; fill: white; }
+    .footer-ca {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+      word-break: break-all;
+    }
+    .footer-ca span {
+      color: var(--accent-blue);
+    }
+    .disclaimer {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      font-style: italic;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.6;
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-copy a {
+      color: var(--accent-blue);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap-grid::before { display: none; }
+      .tokenomics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 4rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .merch-banner { flex-direction: column; padding: 2rem; }
+      .merch-text h3 { font-size: 2.5rem; }
+      .stat-row { gap: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .roadmap-grid { grid-template-columns: 1fr; }
+      .tokenomics-grid { grid-template-columns: 1fr; }
+      .hero-socials { flex-wrap: wrap; justify-content: center; }
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== MOBILE NAV TOGGLE ===== */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .nav-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="flag">&#127482;&#127480;</span>
+    BASED USA
+  </div>
+  <div class="nav-links">
+    <a href="#roadmap">Roadmap</a>
+    <a href="#donations">Donations</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#how-to-buy">How to Buy</a>
+    <a href="#merch">Merch</a>
+    <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank" class="nav-cta">Buy $USA</a>
+  </div>
+  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Toggle navigation">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Live on Base Chain
+  </div>
+
+  <h1>BASED <span class="usa">USA</span></h1>
+
+  <p class="hero-tagline">bringing freedom onchain</p>
+
+  <div class="hero-socials">
+    <!-- Dextools -->
+    <a href="https://www.dextools.io/app/en/base/pair-explorer/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dextools">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c1.93 0 3.68.69 5.06 1.83L7.83 17.06A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8zm0 16c-1.93 0-3.68-.69-5.06-1.83L16.17 6.94A7.96 7.96 0 0120 12c0 4.41-3.59 8-8 8z" fill="white"/></svg>
+    </a>
+    <!-- Dexscreener -->
+    <a href="https://dexscreener.com/base/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dexscreener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="1.5"/><path d="M8 12l3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <!-- Telegram -->
+    <a href="https://t.me/usa_cto" target="_blank" title="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" fill="white"/></svg>
+    </a>
+    <!-- X / Twitter -->
+    <a href="https://x.com/usa_cto" target="_blank" title="X (Twitter)">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
+    </a>
+    <!-- Uniswap -->
+    <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank" title="Uniswap">
+      <svg viewBox="0 0 24 24"><path d="M8.5 3.5c-.3-.1-.5 0-.4.3.5 1.8.3 2.7-.7 3.3-.2.1-.2.2-.1.4.5.4 1.1.6 1.7.6.8 0 1.4-.4 1.7-1.1.4-1-.1-2.4-1-3.1-.4-.3-.8-.3-1.2-.4zm5.5.2c-2.2.6-3 2-2.7 3.8.1.8.5 1.5 1 2 1.4 1.4 1.6 3.3.6 5-.2.3-.1.5.2.5 2-1 3.2-2.5 3.5-4.6.4-2.8-1-5.5-2.6-6.7zm-7 8.8c-2 1.5-2.5 4-1.2 6 .7 1.1 1.8 1.8 3 2.2 1.5.4 3 .4 4.5 0 .3-.1.3-.2.1-.4-1.5-1.2-2.2-2.7-2-4.6.1-.7.3-1.3.6-1.9.1-.3.1-.4-.2-.5-1.7-.5-3.3-.7-4.8-.8z" fill="white"/></svg>
+    </a>
+  </div>
+
+  <div class="donation-stats">
+    <h3>Total Donations Raised</h3>
+    <div class="stat-row">
+      <div class="stat-item">
+        <div class="stat-value usa-color" id="donation-usa">--</div>
+        <div class="stat-label">$USA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value usd-color" id="donation-usd">--</div>
+        <div class="stat-label">USD</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wallet-address">
+    <span>Donation Wallet</span>
+    <code onclick="copyToClipboard('0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388', this)">
+      0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388
+      <button class="copy-btn" title="Copy">&#128203;</button>
+    </code>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#127482;&#127480; ROADMAP</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="roadmap-grid reveal">
+      <!-- Phase 1 -->
+      <div class="phase-card completed">
+        <div class="phase-icon">&#10003;</div>
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-title">CTO</div>
+        <ul class="phase-items">
+          <li>Website &amp; socials</li>
+          <li>DEX, CG, CMC listing</li>
+          <li>Secure 4% in donation wallet</li>
+          <li>Secure 4% in marketing wallet</li>
+        </ul>
+        <span class="phase-status">Completed</span>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-card completed">
+        <div class="phase-icon">&#10003;</div>
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-title">Growth</div>
+        <ul class="phase-items">
+          <li>Content, memes, animations</li>
+          <li>X raids &amp; spaces</li>
+          <li>Grow TikTok</li>
+          <li>Airdrop campaign</li>
+          <li>Create merch</li>
+          <li>Attend IRL events</li>
+        </ul>
+        <span class="phase-status">Completed</span>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-card in-progress">
+        <div class="phase-icon">&#9889;</div>
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-title">Partnerships</div>
+        <ul class="phase-items">
+          <li>Collaborate with other Base projects</li>
+          <li>Build partnerships with dapps</li>
+          <li>Add LP to generate funds</li>
+          <li>Start donations</li>
+        </ul>
+        <span class="phase-status">In Progress</span>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="phase-card upcoming">
+        <div class="phase-icon">&#128640;</div>
+        <div class="phase-num">Phase 4</div>
+        <div class="phase-title">Moon</div>
+        <ul class="phase-items">
+          <li>Larger donations when mcap over 5M</li>
+          <li>More partnerships onchain and offchain</li>
+        </ul>
+        <span class="phase-status">Upcoming</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DONATIONS -->
+<section id="donations">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#129309; DONATIONS</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="donations-grid reveal">
+      <a href="https://twitter.com/USA_CTO/status/1850182237171384684" target="_blank" class="donation-card">
+        <div class="donation-org">Wounded Warrior Project</div>
+        <div class="donation-amount">$250.00</div>
+        <div class="donation-desc">Helping veterans with prosthetic limbs, mobility items, and mental health support through events and community.</div>
+        <div class="donation-date">October 25, 2024</div>
+        <div class="donation-link">View on X &#8599;</div>
+      </a>
+      <a href="https://x.com/USA_CTO/status/1851979689708908928" target="_blank" class="donation-card">
+        <div class="donation-org">Tunnel to Towers</div>
+        <div class="donation-amount">$250.00</div>
+        <div class="donation-desc">Providing mortgage-free homes to families of fallen first responders and Gold Star families, and building smart homes for severely injured veterans.</div>
+        <div class="donation-date">October 31, 2024</div>
+        <div class="donation-link">View on X &#8599;</div>
+      </a>
+      <a href="https://twitter.com/USA_CTO/status/1856062284822381042" target="_blank" class="donation-card">
+        <div class="donation-org">Puppies Behind Bars</div>
+        <div class="donation-amount">$250.00</div>
+        <div class="donation-desc">Training prison inmates to raise service dogs for veterans and first responders, creating a positive impact on multiple fronts.</div>
+        <div class="donation-date">November 11, 2024</div>
+        <div class="donation-link">View on X &#8599;</div>
+      </a>
+      <a href="https://twitter.com/USA_CTO/status/1867358478085619964" target="_blank" class="donation-card">
+        <div class="donation-org">Soldiers' Angels</div>
+        <div class="donation-amount">$250.00</div>
+        <div class="donation-desc">Volunteers work within VA Hospitals across the country to help provide comfort, resources, and activities to veteran patients.</div>
+        <div class="donation-date">December 12, 2024</div>
+        <div class="donation-link">View on X &#8599;</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOKENOMICS -->
+<section id="tokenomics">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#128200; TOKENOMICS</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="ca-display reveal">
+      <label>Contract Address</label>
+      <code onclick="copyToClipboard('0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3', this)">
+        0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3
+        <button class="copy-btn" title="Copy">&#128203;</button>
+      </code>
+    </div>
+
+    <div class="tokenomics-grid reveal">
+      <div class="token-card">
+        <div class="token-icon">&#128176;</div>
+        <div class="token-label">Taxes</div>
+        <div class="token-value">0 / 0</div>
+      </div>
+      <div class="token-card">
+        <div class="token-icon">&#128220;</div>
+        <div class="token-label">Contract</div>
+        <div class="token-value">Renounced</div>
+      </div>
+      <div class="token-card">
+        <div class="token-icon">&#128293;</div>
+        <div class="token-label">Liquidity</div>
+        <div class="token-value">Burned</div>
+      </div>
+      <div class="token-card">
+        <div class="token-icon">&#127974;</div>
+        <div class="token-label">Total Supply</div>
+        <div class="token-value">962M</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- HOW TO BUY -->
+<section id="how-to-buy">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#127482;&#127480; HOW TO BUY</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon">&#128241;</div>
+        <div class="step-title">Download CB Wallet</div>
+        <p class="step-desc">Install the Coinbase Wallet browser extension or mobile app to create a crypto wallet.</p>
+        <a href="https://www.coinbase.com/wallet" target="_blank">
+          <button class="buy-btn">Download</button>
+        </a>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon">&#9878;&#65039;</div>
+        <div class="step-title">Secure Base ETH</div>
+        <p class="step-desc">Purchase Basechain Ethereum (BASE), the currency required for transactions on the Base network where $USA operates.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon">&#127482;&#127480;</div>
+        <div class="step-title">Buy $USA</div>
+        <p class="step-desc">Use the Coinbase Wallet to swap Base Ethereum (ETH) for $USA using the CA:<br><code>0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3</code></p>
+        <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank">
+          <button class="buy-btn">Buy on Uniswap</button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#128085; MERCH</h2>
+      <div class="accent-line"></div>
+    </div>
+
+    <div class="merch-banner reveal">
+      <div class="merch-text">
+        <h3><span class="highlight">100%</span> of profits go to Veterans.</h3>
+        <p>Rep Based USA and support the heroes who served. Every purchase makes a direct impact.</p>
+        <button class="shop-btn disabled" disabled>Shop Coming Soon</button>
+      </div>
+      <div class="merch-image">
+        <img src="https://static.wixstatic.com/media/11276d_9285771a662c4a6bbd3e4946c7293b21~mv2.jpg/v1/fill/w_1280,h_853,al_c,q_85,enc_avif,quality_auto/2024-09-04%2001_24_06.jpg" alt="Based USA Merch - T-shirts and Hats" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SOCIALS / TIKTOK -->
+<section id="socials">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>&#127482;&#127480; SOCIALS</h2>
+      <div class="accent-line"></div>
+    </div>
+    <div class="tiktok-embed-wrapper reveal">
+      <iframe
+        src="https://www.tiktok.com/embed/@based_usa"
+        style="width: 100%; height: 780px; border: none; border-radius: 16px;"
+        allow="encrypted-media"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-socials">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/based_usa/" target="_blank" title="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="white"/></svg>
+    </a>
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@based_usa" target="_blank" title="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48v-7.15a8.16 8.16 0 005.58 2.17v-3.48a4.85 4.85 0 01-2-.53z" fill="white" style="fill:white;stroke:none"/></svg>
+    </a>
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/@BasedUSA" target="_blank" title="YouTube">
+      <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="white"/></svg>
+    </a>
+    <!-- X / Twitter -->
+    <a href="https://x.com/USAonBase" target="_blank" title="X (Twitter)">
+      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
+    </a>
+    <!-- Telegram -->
+    <a href="https://t.me/BasedUSAPortal" target="_blank" title="Telegram">
+      <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" fill="white"/></svg>
+    </a>
+  </div>
+
+  <div class="footer-ca">
+    CA: <span>0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3</span>
+  </div>
+
+  <p class="disclaimer">
+    Disclaimer: The content on this site is for informational purposes only and should not be construed as professional financial advice. This is a memecoin project with no value advertised or utility.
+  </p>
+
+  <p class="footer-copy">
+    &copy; 2024 Based USA &bull; <a href="mailto:basedusa@proton.me">basedusa@proton.me</a>
+  </p>
+</footer>
+
+<script>
+  // Copy to clipboard
+  function copyToClipboard(text, el) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = el.querySelector('.copy-btn');
+      if (btn) {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '&#10003;';
+        btn.style.color = '#00ff88';
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.style.color = '';
+        }, 2000);
+      }
+    });
+  }
+
+  // Fetch live donation wallet data
+  async function fetchDonationStats() {
+    const DONATION_WALLET = '0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388';
+    const TOKEN_CA = '0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3';
+    const PAIR_ADDRESS = '0xfffed65c9fdaf0818867e8b6d841fdb0631bc223';
+
+    try {
+      // Fetch token balance from Basescan API (free, no key needed for basic calls)
+      const balanceRes = await fetch(
+        `https://api.basescan.org/api?module=account&action=tokenbalance&contractaddress=${TOKEN_CA}&address=${DONATION_WALLET}&tag=latest`
+      );
+      const balanceData = await balanceRes.json();
+
+      // Fetch price from DexScreener
+      const priceRes = await fetch(
+        `https://api.dexscreener.com/latest/dex/pairs/base/${PAIR_ADDRESS}`
+      );
+      const priceData = await priceRes.json();
+
+      if (balanceData.status === '1' && priceData.pair) {
+        // Token has 18 decimals
+        const rawBalance = BigInt(balanceData.result);
+        const decimals = BigInt(10 ** 18);
+        const wholePart = rawBalance / decimals;
+        const fracPart = (rawBalance % decimals).toString().padStart(18, '0').substring(0, 2);
+        const tokenBalance = Number(wholePart) + Number(fracPart) / 100;
+
+        const priceUsd = parseFloat(priceData.pair.priceUsd);
+        const usdValue = tokenBalance * priceUsd;
+
+        document.getElementById('donation-usa').textContent =
+          tokenBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('donation-usd').textContent =
+          '$' + usdValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else {
+        throw new Error('API returned unexpected data');
+      }
+    } catch (err) {
+      console.error('Failed to fetch donation stats:', err);
+      // Fallback to last known values
+      document.getElementById('donation-usa').textContent = '38,417,777.18';
+      document.getElementById('donation-usd').textContent = '$20,395.23';
+    }
+  }
+
+  fetchDonationStats();
+  // Refresh every 60 seconds
+  setInterval(fetchDonationStats, 60000);
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile nav
+  const style = document.createElement('style');
+  style.textContent = `
+    @media (max-width: 768px) {
+      .nav-links.show {
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: rgba(10, 14, 39, 0.97);
+        padding: 1.5rem 2rem;
+        gap: 1.2rem;
+        border-bottom: 1px solid rgba(30,144,255,0.15);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
