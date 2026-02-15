@@ -7,100 +7,195 @@
   <meta name="description" content="Based USA ($USA) - The People's Token on the Base Blockchain. Bringing freedom onchain. 100% of merch profits go to Veterans." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Permanent+Marker&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    /* ===== RESET & BASE ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
     :root {
-      --navy: #0a0e27;
-      --dark-blue: #0d1333;
-      --mid-blue: #131a45;
-      --accent-blue: #1e90ff;
-      --accent-red: #e31b23;
-      --accent-white: #f0f0f0;
-      --gold: #ffd700;
-      --star-white: #ffffff;
-      --glow-blue: rgba(30, 144, 255, 0.4);
-      --glow-red: rgba(227, 27, 35, 0.4);
+      --black: #050505;
+      --rich-black: #0a0a0f;
+      --midnight: #0d0d18;
+      --gunmetal: #14141f;
+      --steel: #1a1a2e;
+      --red: #dc2626;
+      --red-bright: #ef4444;
+      --red-glow: rgba(220, 38, 38, 0.4);
+      --blue: #2563eb;
+      --blue-bright: #3b82f6;
+      --blue-glow: rgba(37, 99, 235, 0.35);
+      --white: #f8fafc;
+      --white-dim: rgba(248, 250, 252, 0.7);
+      --white-muted: rgba(248, 250, 252, 0.4);
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --green-glow: rgba(34, 197, 94, 0.3);
     }
+
     html { scroll-behavior: smooth; }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background: var(--navy);
-      color: var(--accent-white);
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
       overflow-x: hidden;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     a { text-decoration: none; color: inherit; }
     img { max-width: 100%; display: block; }
 
-    /* ===== STARS BACKGROUND ===== */
-    .stars-bg {
+    /* ===== TICKER BAR ===== */
+    .ticker-bar {
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1.5px 1.5px at 15% 50%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.3), transparent),
-        radial-gradient(1.5px 1.5px at 45% 60%, rgba(255,255,255,0.4), transparent);
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      height: 36px;
+      background: var(--red);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      animation: tickerScroll 30s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-track span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      padding: 0 3rem;
+      color: white;
+    }
+    .ticker-track .star { color: var(--gold); }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* ===== NAVIGATION ===== */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 36px;
+      left: 0; right: 0;
       z-index: 1000;
-      padding: 1rem 2rem;
+      padding: 0 3rem;
+      height: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(10, 14, 39, 0.85);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(30, 144, 255, 0.15);
+      background: rgba(5, 5, 5, 0.7);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: all 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(5, 5, 5, 0.92);
+      border-bottom-color: rgba(255,255,255,0.08);
     }
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 3px;
+      gap: 0.6rem;
     }
-    .nav-logo .flag { font-size: 2rem; }
-    .nav-links { display: flex; gap: 2rem; align-items: center; }
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 600;
+    .nav-logo-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: rgba(255,255,255,0.7);
-      transition: color 0.3s, text-shadow 0.3s;
+    }
+    .nav-logo-flag {
+      width: 32px;
+      height: 20px;
+      background: linear-gradient(
+        180deg,
+        var(--red) 0%, var(--red) 30%,
+        white 30%, white 50%,
+        var(--blue) 50%, var(--blue) 100%
+      );
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-logo-flag::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 40%; height: 50%;
+      background: var(--blue);
+    }
+    .nav-links { display: flex; gap: 0.3rem; align-items: center; }
+    .nav-links a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--white-muted);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: all 0.3s;
+      position: relative;
     }
     .nav-links a:hover {
-      color: var(--accent-blue);
-      text-shadow: 0 0 20px var(--glow-blue);
+      color: var(--white);
+      background: rgba(255,255,255,0.04);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%; right: 50%;
+      height: 2px;
+      background: var(--red);
+      transition: all 0.3s;
+      border-radius: 1px;
+    }
+    .nav-links a:hover::after {
+      left: 25%;
+      right: 25%;
     }
     .nav-cta {
-      background: linear-gradient(135deg, var(--accent-red), #ff4444);
-      padding: 0.6rem 1.5rem;
-      border-radius: 6px;
-      font-weight: 700 !important;
+      background: var(--red) !important;
       color: white !important;
-      text-shadow: none !important;
-      transition: transform 0.3s, box-shadow 0.3s !important;
+      padding: 0.55rem 1.8rem !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+      letter-spacing: 3px !important;
+      transition: all 0.3s !important;
+      position: relative;
+      overflow: hidden;
     }
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s;
+    }
+    .nav-cta:hover::before { left: 100%; }
     .nav-cta:hover {
-      transform: translateY(-2px) !important;
-      box-shadow: 0 5px 25px var(--glow-red) !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 6px 24px var(--red-glow) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
     }
 
     /* ===== HERO ===== */
@@ -112,418 +207,528 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8rem 2rem 4rem;
+      padding: 10rem 2rem 5rem;
       z-index: 1;
       overflow: hidden;
     }
-    .hero::before {
+    #flag-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.12;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero::after {
       content: '';
       position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(ellipse at 50% 30%, rgba(30,144,255,0.08) 0%, transparent 50%),
-                  radial-gradient(ellipse at 30% 70%, rgba(227,27,35,0.06) 0%, transparent 40%);
-      animation: heroGlow 8s ease-in-out infinite alternate;
-      z-index: -1;
-    }
-    @keyframes heroGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(2%, -2%) scale(1.05); }
+      bottom: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(to top, var(--black), transparent);
+      z-index: 1;
+      pointer-events: none;
     }
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(30, 144, 255, 0.1);
-      border: 1px solid rgba(30, 144, 255, 0.3);
-      border-radius: 50px;
-      padding: 0.5rem 1.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
+      gap: 0.6rem;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      border-radius: 4px;
+      padding: 0.45rem 1.4rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: var(--accent-blue);
-      margin-bottom: 2rem;
-      animation: fadeInDown 0.8s ease-out;
+      letter-spacing: 4px;
+      color: var(--green);
+      margin-bottom: 2.5rem;
+      animation: fadeSlideDown 0.8s ease-out;
     }
     .hero-badge .dot {
-      width: 8px; height: 8px;
-      background: #00ff88;
+      width: 7px; height: 7px;
+      background: var(--green);
       border-radius: 50%;
       animation: pulse 2s infinite;
+      box-shadow: 0 0 12px var(--green-glow);
     }
     @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--green-glow); }
+      50% { opacity: 0.4; box-shadow: 0 0 4px var(--green-glow); }
     }
     .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(4rem, 12vw, 10rem);
-      line-height: 0.95;
-      letter-spacing: 5px;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 8px;
+      text-transform: uppercase;
       margin-bottom: 1.5rem;
-      animation: fadeInUp 0.8s ease-out 0.2s both;
+      animation: fadeSlideUp 0.8s ease-out 0.15s both;
+    }
+    .hero h1 .based {
+      display: block;
+      color: var(--white);
+      text-shadow: 0 0 80px rgba(255,255,255,0.1);
     }
     .hero h1 .usa {
-      background: linear-gradient(135deg, var(--star-white) 0%, var(--accent-blue) 40%, var(--star-white) 50%, var(--accent-red) 70%, var(--star-white) 100%);
-      background-size: 200% auto;
+      display: block;
+      background: linear-gradient(135deg, var(--white) 0%, var(--red-bright) 35%, var(--white) 50%, var(--blue-bright) 75%, var(--white) 100%);
+      background-size: 300% 100%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: shimmer 4s linear infinite;
+      animation: flagShimmer 6s ease-in-out infinite;
+      filter: drop-shadow(0 0 60px var(--red-glow)) drop-shadow(0 0 60px var(--blue-glow));
     }
-    @keyframes shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+    @keyframes flagShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
     .hero-tagline {
       font-family: 'Permanent Marker', cursive;
-      font-size: clamp(1.2rem, 3vw, 2.2rem);
-      color: rgba(255,255,255,0.8);
+      font-size: clamp(1.1rem, 2.8vw, 2rem);
+      color: var(--white-dim);
       margin-bottom: 3rem;
-      animation: fadeInUp 0.8s ease-out 0.4s both;
+      animation: fadeSlideUp 0.8s ease-out 0.3s both;
+      position: relative;
     }
+    .hero-tagline::before,
+    .hero-tagline::after {
+      content: '///';
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7em;
+      color: var(--red);
+      opacity: 0.6;
+      margin: 0 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    /* ===== HERO SOCIALS ===== */
     .hero-socials {
       display: flex;
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-      animation: fadeInUp 0.8s ease-out 0.6s both;
+      gap: 0.75rem;
+      margin-bottom: 3.5rem;
+      animation: fadeSlideUp 0.8s ease-out 0.45s both;
     }
     .hero-socials a {
-      width: 56px; height: 56px;
+      width: 52px; height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      font-size: 1.4rem;
-      transition: all 0.3s;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
     }
+    .hero-socials a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--red-glow), var(--blue-glow));
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+    .hero-socials a:hover::before { opacity: 1; }
     .hero-socials a:hover {
-      background: rgba(30, 144, 255, 0.15);
-      border-color: var(--accent-blue);
-      transform: translateY(-4px);
-      box-shadow: 0 8px 30px var(--glow-blue);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
     }
-    .hero-socials a svg { width: 24px; height: 24px; fill: white; }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .hero-socials a svg { width: 22px; height: 22px; fill: white; position: relative; z-index: 1; }
 
     /* ===== DONATION STATS ===== */
     .donation-stats {
-      animation: fadeInUp 0.8s ease-out 0.8s both;
+      animation: fadeSlideUp 0.8s ease-out 0.6s both;
       text-align: center;
       margin-bottom: 2rem;
     }
     .donation-stats h3 {
-      font-family: 'Permanent Marker', cursive;
-      font-size: 1.4rem;
-      color: rgba(255,255,255,0.7);
-      margin-bottom: 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      color: var(--white-muted);
+      margin-bottom: 1.2rem;
     }
     .stat-row {
       display: flex;
-      gap: 3rem;
+      gap: 4rem;
       justify-content: center;
+      align-items: baseline;
       flex-wrap: wrap;
     }
-    .stat-item {
-      text-align: center;
-    }
+    .stat-item { text-align: center; }
     .stat-value {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.5rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
       letter-spacing: 2px;
     }
-    .stat-value.usa-color { color: var(--accent-red); }
+    .stat-value.usa-color { color: var(--red-bright); }
     .stat-value.usd-color { color: var(--gold); }
     .stat-label {
-      font-size: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: rgba(255,255,255,0.5);
+      letter-spacing: 5px;
+      color: var(--white-muted);
+      margin-top: 0.3rem;
     }
+
+    /* ===== WALLET ADDRESS ===== */
     .wallet-address {
-      margin-top: 2rem;
-      animation: fadeInUp 0.8s ease-out 1s both;
+      margin-top: 2.5rem;
+      animation: fadeSlideUp 0.8s ease-out 0.75s both;
     }
     .wallet-address span {
-      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: rgba(255,255,255,0.4);
+      letter-spacing: 5px;
+      color: var(--white-muted);
       display: block;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
     }
     .wallet-address code {
-      font-size: 0.85rem;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 0.75rem 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 0.7rem 1.4rem;
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
       cursor: pointer;
       transition: all 0.3s;
       word-break: break-all;
+      color: var(--white-dim);
     }
     .wallet-address code:hover {
-      background: rgba(30,144,255,0.1);
-      border-color: var(--accent-blue);
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.15);
     }
     .copy-btn {
-      background: none; border: none;
-      color: var(--accent-blue);
+      background: none;
+      border: none;
+      color: var(--white-muted);
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.85rem;
       padding: 0;
-      transition: transform 0.2s;
+      transition: all 0.2s;
     }
-    .copy-btn:hover { transform: scale(1.2); }
+    .copy-btn:hover { color: var(--white); transform: scale(1.15); }
 
-    /* ===== SECTIONS COMMON ===== */
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== DIAGONAL DIVIDER ===== */
+    .diagonal-divider {
+      position: relative;
+      height: 80px;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .diagonal-divider::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -5%;
+      width: 110%; height: 100%;
+      background: var(--black);
+      transform: skewY(-1.5deg);
+      transform-origin: top left;
+    }
+    .diagonal-divider.flip::before {
+      transform: skewY(1.5deg);
+      transform-origin: top right;
+    }
+
+    /* ===== SECTION STYLING ===== */
     section {
       position: relative;
       z-index: 1;
-      padding: 6rem 2rem;
+      padding: 7rem 2rem;
     }
     .container {
       max-width: 1200px;
       margin: 0 auto;
     }
     .section-header {
-      text-align: center;
-      margin-bottom: 4rem;
+      margin-bottom: 5rem;
     }
     .section-header h2 {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Oswald', sans-serif;
       font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      line-height: 1;
+      position: relative;
+      display: inline-block;
+    }
+    .section-header h2 .num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.35em;
+      color: var(--red);
       letter-spacing: 4px;
+      display: block;
       margin-bottom: 0.5rem;
+      font-weight: 700;
     }
-    .section-header .accent-line {
-      width: 80px;
+    .section-stripe {
+      width: 60px;
       height: 4px;
-      background: linear-gradient(90deg, var(--accent-red), var(--accent-blue));
-      margin: 0 auto;
-      border-radius: 2px;
-    }
-    .section-divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(30,144,255,0.3), transparent);
+      background: var(--red);
+      margin-top: 1.2rem;
+      border-radius: 0;
     }
 
     /* ===== ROADMAP ===== */
     #roadmap {
-      background: linear-gradient(180deg, var(--navy) 0%, var(--dark-blue) 100%);
+      background: var(--rich-black);
     }
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+    .roadmap-timeline {
       position: relative;
+      padding-left: 60px;
     }
-    .roadmap-grid::before {
+    .roadmap-timeline::before {
       content: '';
       position: absolute;
-      top: 40px;
-      left: 10%;
-      right: 10%;
-      height: 3px;
-      background: linear-gradient(90deg, #00ff88, #00ff88 45%, var(--accent-blue) 45%, var(--accent-blue) 70%, rgba(255,255,255,0.15) 70%);
-      border-radius: 2px;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--green) 0%, var(--green) 55%, var(--blue-bright) 55%, var(--blue-bright) 75%, rgba(255,255,255,0.08) 75%);
     }
     .phase-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 2rem 1.5rem;
-      padding-top: 5rem;
       position: relative;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
       transition: all 0.4s;
     }
     .phase-card:hover {
-      background: rgba(255,255,255,0.06);
-      border-color: rgba(30,144,255,0.3);
-      transform: translateY(-5px);
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.1);
+      transform: translateX(8px);
     }
-    .phase-icon {
+    .phase-dot {
       position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px; height: 60px;
+      left: -49px;
+      top: 2.5rem;
+      width: 20px; height: 20px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 0.6rem;
       z-index: 2;
+      background: var(--gunmetal);
+      border: 2px solid rgba(255,255,255,0.1);
     }
-    .phase-card.completed .phase-icon {
-      background: linear-gradient(135deg, #00cc66, #00ff88);
-      box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+    .phase-card.completed .phase-dot {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 16px var(--green-glow);
     }
-    .phase-card.in-progress .phase-icon {
-      background: linear-gradient(135deg, var(--accent-blue), #4da6ff);
-      box-shadow: 0 4px 20px var(--glow-blue);
+    .phase-card.in-progress .phase-dot {
+      background: var(--blue-bright);
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 16px var(--blue-glow);
       animation: pulse 2s infinite;
     }
-    .phase-card.upcoming .phase-icon {
-      background: rgba(255,255,255,0.1);
-      border: 2px solid rgba(255,255,255,0.2);
+    .phase-card.upcoming .phase-dot {
+      border-color: rgba(255,255,255,0.15);
+    }
+    .phase-top {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
     }
     .phase-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      color: rgba(255,255,255,0.4);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--white-muted);
       text-transform: uppercase;
-      margin-bottom: 0.3rem;
     }
     .phase-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
     }
-    .phase-card.completed .phase-title { color: #00ff88; }
-    .phase-card.in-progress .phase-title { color: var(--accent-blue); }
+    .phase-card.completed .phase-title { color: var(--green); }
+    .phase-card.in-progress .phase-title { color: var(--blue-bright); }
     .phase-items {
       list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
     }
     .phase-items li {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.6);
-      padding: 0.35rem 0;
-      padding-left: 1.2rem;
+      color: var(--white-muted);
+      padding-left: 1.1rem;
       position: relative;
     }
     .phase-items li::before {
       content: '';
       position: absolute;
-      left: 0;
-      top: 50%;
+      left: 0; top: 50%;
       transform: translateY(-50%);
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.2);
+      width: 5px; height: 5px;
+      border-radius: 1px;
     }
-    .phase-card.completed .phase-items li::before { background: #00ff88; }
-    .phase-card.in-progress .phase-items li::before { background: var(--accent-blue); }
+    .phase-card.completed .phase-items li::before { background: var(--green); }
+    .phase-card.in-progress .phase-items li::before { background: var(--blue-bright); }
+    .phase-card.upcoming .phase-items li::before { background: rgba(255,255,255,0.15); }
     .phase-status {
       display: inline-block;
       margin-top: 1.2rem;
-      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      padding: 0.4rem 1rem;
-      border-radius: 50px;
+      letter-spacing: 4px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
     }
     .phase-card.completed .phase-status {
-      background: rgba(0, 255, 136, 0.1);
-      color: #00ff88;
-      border: 1px solid rgba(0, 255, 136, 0.3);
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.2);
     }
     .phase-card.in-progress .phase-status {
-      background: rgba(30, 144, 255, 0.1);
-      color: var(--accent-blue);
-      border: 1px solid rgba(30, 144, 255, 0.3);
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--blue-bright);
+      border: 1px solid rgba(37, 99, 235, 0.2);
     }
     .phase-card.upcoming .phase-status {
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(255,255,255,0.4);
-      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      color: var(--white-muted);
+      border: 1px solid rgba(255,255,255,0.08);
     }
 
     /* ===== DONATIONS ===== */
     #donations {
-      background: var(--dark-blue);
+      background: var(--black);
     }
     .donations-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-    .donation-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.3s;
-    }
-    .donation-card:hover {
-      border-color: rgba(30,144,255,0.3);
-      transform: translateY(-3px);
-    }
-    .donation-org {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 2px;
-      color: var(--accent-blue);
-      margin-bottom: 0.5rem;
-    }
-    .donation-amount {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
-      color: #00ff88;
-      margin-bottom: 0.75rem;
-    }
-    .donation-desc {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.5);
-      line-height: 1.6;
-    }
-    .donation-date {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.3);
-      text-transform: uppercase;
-      letter-spacing: 2px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
     }
     a.donation-card { display: block; cursor: pointer; }
-    .donation-link {
-      margin-top: 1.2rem;
-      font-size: 0.8rem;
+    .donation-card {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 2rem 1.8rem;
+      transition: all 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+    .donation-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .donation-card:hover::before { transform: scaleX(1); }
+    .donation-card:hover {
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .donation-org {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
       font-weight: 600;
-      color: var(--accent-blue);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .donation-amount {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 1rem;
       letter-spacing: 1px;
+    }
+    .donation-desc {
+      font-size: 0.82rem;
+      color: var(--white-muted);
+      line-height: 1.65;
+    }
+    .donation-date {
+      margin-top: 1.2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+    .donation-link {
+      margin-top: 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--red-bright);
+      letter-spacing: 2px;
+      text-transform: uppercase;
       transition: color 0.3s;
     }
-    .donation-card:hover .donation-link { color: #4da6ff; }
+    .donation-card:hover .donation-link { color: white; }
 
     /* ===== TOKENOMICS ===== */
     #tokenomics {
-      background: linear-gradient(180deg, var(--dark-blue) 0%, var(--navy) 100%);
+      background: var(--rich-black);
     }
     .ca-display {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 4rem;
     }
     .ca-display label {
-      font-size: 0.7rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
       text-transform: uppercase;
-      letter-spacing: 4px;
-      color: rgba(255,255,255,0.4);
+      letter-spacing: 6px;
+      color: var(--white-muted);
       display: block;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
     }
     .ca-display code {
-      font-size: clamp(0.75rem, 2vw, 1.1rem);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(30,144,255,0.2);
-      border-radius: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: clamp(0.65rem, 1.8vw, 0.9rem);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
       padding: 1rem 2rem;
       display: inline-flex;
       align-items: center;
@@ -531,112 +736,118 @@
       cursor: pointer;
       transition: all 0.3s;
       word-break: break-all;
+      color: var(--white-dim);
     }
     .ca-display code:hover {
-      background: rgba(30,144,255,0.08);
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 30px var(--glow-blue);
+      background: rgba(255,255,255,0.05);
+      border-color: var(--red);
+      box-shadow: 0 0 40px rgba(220, 38, 38, 0.15);
     }
     .tokenomics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
+      gap: 1.2rem;
     }
     .token-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
       padding: 2.5rem 1.5rem;
       text-align: center;
       transition: all 0.4s;
       position: relative;
       overflow: hidden;
     }
-    .token-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      border-radius: 16px 16px 0 0;
-    }
-    .token-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-red), #ff6b6b); }
-    .token-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-blue), #4da6ff); }
-    .token-card:nth-child(3)::before { background: linear-gradient(90deg, #ff8c00, var(--gold)); }
-    .token-card:nth-child(4)::before { background: linear-gradient(90deg, #00cc66, #00ff88); }
     .token-card:hover {
-      border-color: rgba(255,255,255,0.2);
-      transform: translateY(-5px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
     }
+    .token-card .accent-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .token-card:nth-child(1) .accent-bar { background: var(--red); }
+    .token-card:nth-child(2) .accent-bar { background: var(--blue-bright); }
+    .token-card:nth-child(3) .accent-bar { background: var(--gold); }
+    .token-card:nth-child(4) .accent-bar { background: var(--green); }
     .token-icon {
-      font-size: 2.5rem;
+      font-size: 2rem;
       margin-bottom: 1rem;
+      opacity: 0.8;
     }
     .token-label {
-      font-size: 0.75rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      color: rgba(255,255,255,0.4);
+      letter-spacing: 5px;
+      color: var(--white-muted);
       margin-bottom: 0.5rem;
     }
     .token-value {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
       letter-spacing: 2px;
     }
 
     /* ===== HOW TO BUY ===== */
     #how-to-buy {
-      background: var(--navy);
+      background: var(--black);
     }
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      position: relative;
+      gap: 1.5rem;
+      counter-reset: step;
     }
     .step-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
       padding: 2.5rem 2rem;
-      text-align: center;
       position: relative;
-      transition: all 0.3s;
+      transition: all 0.4s;
+      counter-increment: step;
     }
     .step-card:hover {
-      border-color: rgba(30,144,255,0.3);
-      transform: translateY(-5px);
+      border-color: rgba(255,255,255,0.12);
+      transform: translateY(-4px);
     }
     .step-number {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 4rem;
-      color: rgba(30, 144, 255, 0.15);
+      font-family: 'Oswald', sans-serif;
+      font-size: 5rem;
+      font-weight: 700;
+      color: rgba(220, 38, 38, 0.08);
       position: absolute;
-      top: 1rem;
-      right: 1.5rem;
+      top: 0.5rem;
+      right: 1.2rem;
       line-height: 1;
     }
     .step-icon {
-      font-size: 2.5rem;
+      font-size: 2rem;
       margin-bottom: 1.5rem;
     }
     .step-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.6rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
       letter-spacing: 2px;
+      text-transform: uppercase;
       margin-bottom: 1rem;
     }
     .step-desc {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.5);
+      font-size: 0.88rem;
+      color: var(--white-muted);
       line-height: 1.7;
     }
     .step-desc code {
-      font-size: 0.7rem;
-      background: rgba(255,255,255,0.05);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
       padding: 0.2rem 0.5rem;
-      border-radius: 4px;
+      border-radius: 2px;
       word-break: break-all;
     }
     .buy-btn {
@@ -644,109 +855,124 @@
       align-items: center;
       gap: 0.5rem;
       margin-top: 1.5rem;
-      padding: 0.75rem 2rem;
-      background: linear-gradient(135deg, var(--accent-blue), #4da6ff);
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-weight: 700;
-      font-size: 0.85rem;
+      padding: 0.7rem 1.8rem;
+      background: transparent;
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      color: var(--red-bright);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       cursor: pointer;
       transition: all 0.3s;
     }
     .buy-btn:hover {
+      background: var(--red);
+      color: white;
       transform: translateY(-2px);
-      box-shadow: 0 8px 25px var(--glow-blue);
+      box-shadow: 0 8px 24px var(--red-glow);
     }
 
     /* ===== MERCH ===== */
     #merch {
-      background: linear-gradient(180deg, var(--navy) 0%, var(--dark-blue) 100%);
+      background: var(--rich-black);
     }
     .merch-banner {
       display: flex;
       align-items: center;
-      gap: 3rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 24px;
-      padding: 3rem;
+      gap: 4rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 4rem;
       overflow: hidden;
+      position: relative;
     }
-    .merch-text {
-      flex: 1;
+    .merch-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, var(--red-glow), transparent 70%);
+      opacity: 0.3;
+      pointer-events: none;
     }
+    .merch-text { flex: 1; position: relative; z-index: 1; }
     .merch-text h3 {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Oswald', sans-serif;
       font-size: 3.5rem;
+      font-weight: 700;
       letter-spacing: 3px;
-      line-height: 1.1;
-      margin-bottom: 1rem;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
     }
     .merch-text h3 .highlight {
-      color: #00ff88;
+      color: var(--green);
     }
     .merch-text p {
-      font-size: 1.1rem;
-      color: rgba(255,255,255,0.6);
+      font-size: 1rem;
+      color: var(--white-muted);
       margin-bottom: 2rem;
+      line-height: 1.7;
     }
     .shop-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 1rem 2.5rem;
-      background: linear-gradient(135deg, var(--accent-red), #ff4444);
+      padding: 0.9rem 2.5rem;
+      background: var(--red);
       border: none;
-      border-radius: 8px;
+      border-radius: 4px;
       color: white;
-      font-weight: 800;
-      font-size: 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       cursor: pointer;
       transition: all 0.3s;
     }
     .shop-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px var(--glow-red);
-    }
-    .merch-image {
-      flex: 1;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .merch-image img {
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      transition: transform 0.4s;
-    }
-    .merch-image img:hover {
-      transform: scale(1.03);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--red-glow);
     }
     .shop-btn.disabled {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
       cursor: not-allowed;
-      opacity: 0.5;
+      color: var(--white-muted);
     }
     .shop-btn.disabled:hover {
       transform: none;
       box-shadow: none;
     }
+    .merch-image {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .merch-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      transition: transform 0.5s;
+    }
+    .merch-image:hover img { transform: scale(1.03); }
 
     /* ===== SOCIALS / TIKTOK ===== */
     #socials {
-      background: var(--dark-blue);
+      background: var(--black);
     }
     .tiktok-embed-wrapper {
       max-width: 780px;
       margin: 0 auto;
-      border-radius: 16px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.05);
     }
 
     /* ===== FOOTER ===== */
@@ -754,114 +980,175 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      padding: 4rem 2rem 2rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      background: var(--dark-blue);
+      padding: 5rem 2rem 2.5rem;
+      background: var(--rich-black);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+    .footer-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      color: var(--white);
     }
     .footer-socials {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
     }
     .footer-socials a {
-      width: 48px; height: 48px;
+      width: 44px; height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
       transition: all 0.3s;
     }
     .footer-socials a:hover {
-      background: rgba(30,144,255,0.15);
-      border-color: var(--accent-blue);
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.15);
       transform: translateY(-3px);
     }
-    .footer-socials a svg { width: 20px; height: 20px; fill: white; }
+    .footer-socials a svg { width: 18px; height: 18px; fill: var(--white-dim); }
     .footer-ca {
-      font-size: 0.85rem;
-      color: rgba(255,255,255,0.5);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--white-muted);
       margin-bottom: 2rem;
       word-break: break-all;
+      letter-spacing: 1px;
     }
     .footer-ca span {
-      color: var(--accent-blue);
+      color: var(--white-dim);
     }
     .disclaimer {
       font-size: 0.7rem;
-      color: rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.15);
       font-style: italic;
-      max-width: 700px;
-      margin: 0 auto 1rem;
-      line-height: 1.6;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.7;
     }
     .footer-copy {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.3);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
     .footer-copy a {
-      color: var(--accent-blue);
+      color: var(--red-bright);
+      transition: color 0.3s;
     }
+    .footer-copy a:hover { color: white; }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 1024px) {
-      .roadmap-grid { grid-template-columns: repeat(2, 1fr); }
-      .roadmap-grid::before { display: none; }
+      .donations-grid { grid-template-columns: repeat(2, 1fr); }
       .tokenomics-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 768px) {
-      nav { padding: 0.75rem 1rem; }
+      nav { padding: 0 1.5rem; }
       .nav-links { display: none; }
-      .hero h1 { font-size: 4rem; }
+      .nav-toggle { display: block; }
+      .hero h1 { font-size: 4.5rem; letter-spacing: 4px; }
+      .hero-tagline::before, .hero-tagline::after { display: none; }
       .steps-grid { grid-template-columns: 1fr; }
-      .merch-banner { flex-direction: column; padding: 2rem; }
+      .merch-banner { flex-direction: column; padding: 2.5rem; gap: 2rem; }
       .merch-text h3 { font-size: 2.5rem; }
-      .stat-row { gap: 1.5rem; }
+      .stat-row { gap: 2rem; }
+      .donations-grid { grid-template-columns: 1fr; }
+      .roadmap-timeline { padding-left: 40px; }
+      .roadmap-timeline::before { left: 10px; }
+      .phase-dot { left: -39px; }
+      .ticker-track span { padding: 0 2rem; font-size: 0.6rem; }
     }
     @media (max-width: 480px) {
-      .roadmap-grid { grid-template-columns: 1fr; }
       .tokenomics-grid { grid-template-columns: 1fr; }
       .hero-socials { flex-wrap: wrap; justify-content: center; }
+      .hero { padding: 9rem 1.5rem 4rem; }
     }
 
     /* ===== SCROLL ANIMATIONS ===== */
     .reveal {
       opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      transform: translateY(50px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
 
-    /* ===== MOBILE NAV TOGGLE ===== */
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: white;
-      font-size: 1.5rem;
-      cursor: pointer;
+    /* ===== NOISE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
     }
-    @media (max-width: 768px) {
-      .nav-toggle { display: block; }
+
+    /* ===== MOBILE NAV OVERLAY ===== */
+    .nav-links.show {
+      display: flex !important;
+      flex-direction: column;
+      position: fixed;
+      top: 108px;
+      left: 0; right: 0;
+      bottom: 0;
+      background: rgba(5, 5, 5, 0.97);
+      backdrop-filter: blur(24px);
+      padding: 3rem 2rem;
+      gap: 0.5rem;
+      z-index: 999;
+    }
+    .nav-links.show a {
+      font-size: 1.2rem;
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
     }
   </style>
 </head>
 <body>
 
-<div class="stars-bg"></div>
+<!-- TICKER BAR -->
+<div class="ticker-bar">
+  <div class="ticker-track" id="ticker-track">
+    <span><span class="star">&#9733;</span> BASED USA &mdash; THE PEOPLE'S TOKEN</span>
+    <span>LIVE ON BASE CHAIN</span>
+    <span><span class="star">&#9733;</span> 100% OF MERCH PROFITS GO TO VETERANS</span>
+    <span>$USA &mdash; BRINGING FREEDOM ONCHAIN</span>
+    <span><span class="star">&#9733;</span> CONTRACT RENOUNCED &mdash; LIQUIDITY BURNED</span>
+    <span>SUPPORTING WOUNDED WARRIOR PROJECT, TUNNEL TO TOWERS &amp; MORE</span>
+    <span><span class="star">&#9733;</span> BASED USA &mdash; THE PEOPLE'S TOKEN</span>
+    <span>LIVE ON BASE CHAIN</span>
+    <span><span class="star">&#9733;</span> 100% OF MERCH PROFITS GO TO VETERANS</span>
+    <span>$USA &mdash; BRINGING FREEDOM ONCHAIN</span>
+    <span><span class="star">&#9733;</span> CONTRACT RENOUNCED &mdash; LIQUIDITY BURNED</span>
+    <span>SUPPORTING WOUNDED WARRIOR PROJECT, TUNNEL TO TOWERS &amp; MORE</span>
+  </div>
+</div>
 
 <!-- NAV -->
-<nav>
+<nav id="main-nav">
   <div class="nav-logo">
-    <span class="flag">&#127482;&#127480;</span>
-    BASED USA
+    <div class="nav-logo-flag"></div>
+    <div class="nav-logo-text">Based USA</div>
   </div>
-  <div class="nav-links">
+  <div class="nav-links" id="nav-links">
     <a href="#roadmap">Roadmap</a>
     <a href="#donations">Donations</a>
     <a href="#tokenomics">Tokenomics</a>
@@ -869,82 +1156,82 @@
     <a href="#merch">Merch</a>
     <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank" class="nav-cta">Buy $USA</a>
   </div>
-  <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')" aria-label="Toggle navigation">&#9776;</button>
+  <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('show')" aria-label="Toggle navigation">&#9776;</button>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="hero-badge">
-    <span class="dot"></span>
-    Live on Base Chain
-  </div>
+  <canvas id="flag-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Live on Base Chain
+    </div>
 
-  <h1>BASED <span class="usa">USA</span></h1>
+    <h1>
+      <span class="based">BASED</span>
+      <span class="usa">USA</span>
+    </h1>
 
-  <p class="hero-tagline">bringing freedom onchain</p>
+    <p class="hero-tagline">bringing freedom onchain</p>
 
-  <div class="hero-socials">
-    <!-- Dextools -->
-    <a href="https://www.dextools.io/app/en/base/pair-explorer/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dextools">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c1.93 0 3.68.69 5.06 1.83L7.83 17.06A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8zm0 16c-1.93 0-3.68-.69-5.06-1.83L16.17 6.94A7.96 7.96 0 0120 12c0 4.41-3.59 8-8 8z" fill="white"/></svg>
-    </a>
-    <!-- Dexscreener -->
-    <a href="https://dexscreener.com/base/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dexscreener">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="1.5"/><path d="M8 12l3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <!-- Telegram -->
-    <a href="https://t.me/usa_cto" target="_blank" title="Telegram">
-      <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" fill="white"/></svg>
-    </a>
-    <!-- X / Twitter -->
-    <a href="https://x.com/usa_cto" target="_blank" title="X (Twitter)">
-      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
-    </a>
-    <!-- Uniswap -->
-    <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank" title="Uniswap">
-      <svg viewBox="0 0 24 24"><path d="M8.5 3.5c-.3-.1-.5 0-.4.3.5 1.8.3 2.7-.7 3.3-.2.1-.2.2-.1.4.5.4 1.1.6 1.7.6.8 0 1.4-.4 1.7-1.1.4-1-.1-2.4-1-3.1-.4-.3-.8-.3-1.2-.4zm5.5.2c-2.2.6-3 2-2.7 3.8.1.8.5 1.5 1 2 1.4 1.4 1.6 3.3.6 5-.2.3-.1.5.2.5 2-1 3.2-2.5 3.5-4.6.4-2.8-1-5.5-2.6-6.7zm-7 8.8c-2 1.5-2.5 4-1.2 6 .7 1.1 1.8 1.8 3 2.2 1.5.4 3 .4 4.5 0 .3-.1.3-.2.1-.4-1.5-1.2-2.2-2.7-2-4.6.1-.7.3-1.3.6-1.9.1-.3.1-.4-.2-.5-1.7-.5-3.3-.7-4.8-.8z" fill="white"/></svg>
-    </a>
-  </div>
+    <div class="hero-socials">
+      <a href="https://www.dextools.io/app/en/base/pair-explorer/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dextools">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 2c1.93 0 3.68.69 5.06 1.83L7.83 17.06A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8zm0 16c-1.93 0-3.68-.69-5.06-1.83L16.17 6.94A7.96 7.96 0 0120 12c0 4.41-3.59 8-8 8z" fill="white"/></svg>
+      </a>
+      <a href="https://dexscreener.com/base/0xfffed65c9fdaf0818867e8b6d841fdb0631bc223" target="_blank" title="Dexscreener">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="white" stroke-width="1.5"/><path d="M8 12l3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://t.me/usa_cto" target="_blank" title="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" fill="white"/></svg>
+      </a>
+      <a href="https://x.com/usa_cto" target="_blank" title="X (Twitter)">
+        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
+      </a>
+      <a href="https://app.uniswap.org/swap?outputCurrency=0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3&chain=base" target="_blank" title="Uniswap">
+        <svg viewBox="0 0 24 24"><path d="M8.5 3.5c-.3-.1-.5 0-.4.3.5 1.8.3 2.7-.7 3.3-.2.1-.2.2-.1.4.5.4 1.1.6 1.7.6.8 0 1.4-.4 1.7-1.1.4-1-.1-2.4-1-3.1-.4-.3-.8-.3-1.2-.4zm5.5.2c-2.2.6-3 2-2.7 3.8.1.8.5 1.5 1 2 1.4 1.4 1.6 3.3.6 5-.2.3-.1.5.2.5 2-1 3.2-2.5 3.5-4.6.4-2.8-1-5.5-2.6-6.7zm-7 8.8c-2 1.5-2.5 4-1.2 6 .7 1.1 1.8 1.8 3 2.2 1.5.4 3 .4 4.5 0 .3-.1.3-.2.1-.4-1.5-1.2-2.2-2.7-2-4.6.1-.7.3-1.3.6-1.9.1-.3.1-.4-.2-.5-1.7-.5-3.3-.7-4.8-.8z" fill="white"/></svg>
+      </a>
+    </div>
 
-  <div class="donation-stats">
-    <h3>Total Donations Raised</h3>
-    <div class="stat-row">
-      <div class="stat-item">
-        <div class="stat-value usa-color" id="donation-usa">...</div>
-        <div class="stat-label">$USA</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-value usd-color" id="donation-usd">...</div>
-        <div class="stat-label">USD</div>
+    <div class="donation-stats">
+      <h3>Total Donations Raised</h3>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="stat-value usa-color" id="donation-usa">...</div>
+          <div class="stat-label">$USA</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value usd-color" id="donation-usd">...</div>
+          <div class="stat-label">USD</div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="wallet-address">
-    <span>Donation Wallet</span>
-    <code onclick="copyToClipboard('0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388', this)">
-      0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388
-      <button class="copy-btn" title="Copy">&#128203;</button>
-    </code>
+    <div class="wallet-address">
+      <span>Donation Wallet</span>
+      <code onclick="copyToClipboard('0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388', this)">
+        0x5a0B634bB1B7Bd1b64996CEC73A41067e6fD3388
+        <button class="copy-btn" title="Copy">&#128203;</button>
+      </code>
+    </div>
   </div>
 </section>
-
-<div class="section-divider"></div>
 
 <!-- ROADMAP -->
 <section id="roadmap">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#127482;&#127480; ROADMAP</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">01 //</span> Roadmap</h2>
+      <div class="section-stripe"></div>
     </div>
 
-    <div class="roadmap-grid reveal">
-      <!-- Phase 1 -->
-      <div class="phase-card completed">
-        <div class="phase-icon">&#10003;</div>
-        <div class="phase-num">Phase 1</div>
-        <div class="phase-title">CTO</div>
+    <div class="roadmap-timeline">
+      <div class="phase-card completed reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-top">
+          <span class="phase-num">Phase 1</span>
+          <div class="phase-title">CTO</div>
+        </div>
         <ul class="phase-items">
           <li>Website &amp; socials</li>
           <li>DEX, CG, CMC listing</li>
@@ -954,11 +1241,12 @@
         <span class="phase-status">Completed</span>
       </div>
 
-      <!-- Phase 2 -->
-      <div class="phase-card completed">
-        <div class="phase-icon">&#10003;</div>
-        <div class="phase-num">Phase 2</div>
-        <div class="phase-title">Growth</div>
+      <div class="phase-card completed reveal reveal-delay-1">
+        <div class="phase-dot"></div>
+        <div class="phase-top">
+          <span class="phase-num">Phase 2</span>
+          <div class="phase-title">Growth</div>
+        </div>
         <ul class="phase-items">
           <li>Content, memes, animations</li>
           <li>X raids &amp; spaces</li>
@@ -970,11 +1258,12 @@
         <span class="phase-status">Completed</span>
       </div>
 
-      <!-- Phase 3 -->
-      <div class="phase-card in-progress">
-        <div class="phase-icon">&#9889;</div>
-        <div class="phase-num">Phase 3</div>
-        <div class="phase-title">Partnerships</div>
+      <div class="phase-card in-progress reveal reveal-delay-2">
+        <div class="phase-dot"></div>
+        <div class="phase-top">
+          <span class="phase-num">Phase 3</span>
+          <div class="phase-title">Partnerships</div>
+        </div>
         <ul class="phase-items">
           <li>Collaborate with other Base projects</li>
           <li>Build partnerships with dapps</li>
@@ -984,11 +1273,12 @@
         <span class="phase-status">In Progress</span>
       </div>
 
-      <!-- Phase 4 -->
-      <div class="phase-card upcoming">
-        <div class="phase-icon">&#128640;</div>
-        <div class="phase-num">Phase 4</div>
-        <div class="phase-title">Moon</div>
+      <div class="phase-card upcoming reveal reveal-delay-3">
+        <div class="phase-dot"></div>
+        <div class="phase-top">
+          <span class="phase-num">Phase 4</span>
+          <div class="phase-title">Moon</div>
+        </div>
         <ul class="phase-items">
           <li>Larger donations when mcap over 5M</li>
           <li>More partnerships onchain and offchain</li>
@@ -999,39 +1289,37 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- DONATIONS -->
 <section id="donations">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#129309; DONATIONS</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">02 //</span> Donations</h2>
+      <div class="section-stripe"></div>
     </div>
 
-    <div class="donations-grid reveal">
-      <a href="https://twitter.com/USA_CTO/status/1850182237171384684" target="_blank" class="donation-card">
+    <div class="donations-grid">
+      <a href="https://twitter.com/USA_CTO/status/1850182237171384684" target="_blank" class="donation-card reveal">
         <div class="donation-org">Wounded Warrior Project</div>
         <div class="donation-amount">$250.00</div>
         <div class="donation-desc">Helping veterans with prosthetic limbs, mobility items, and mental health support through events and community.</div>
         <div class="donation-date">October 25, 2024</div>
         <div class="donation-link">View on X &#8599;</div>
       </a>
-      <a href="https://x.com/USA_CTO/status/1851979689708908928" target="_blank" class="donation-card">
+      <a href="https://x.com/USA_CTO/status/1851979689708908928" target="_blank" class="donation-card reveal reveal-delay-1">
         <div class="donation-org">Tunnel to Towers</div>
         <div class="donation-amount">$250.00</div>
         <div class="donation-desc">Providing mortgage-free homes to families of fallen first responders and Gold Star families, and building smart homes for severely injured veterans.</div>
         <div class="donation-date">October 31, 2024</div>
         <div class="donation-link">View on X &#8599;</div>
       </a>
-      <a href="https://twitter.com/USA_CTO/status/1856062284822381042" target="_blank" class="donation-card">
+      <a href="https://twitter.com/USA_CTO/status/1856062284822381042" target="_blank" class="donation-card reveal reveal-delay-2">
         <div class="donation-org">Puppies Behind Bars</div>
         <div class="donation-amount">$250.00</div>
         <div class="donation-desc">Training prison inmates to raise service dogs for veterans and first responders, creating a positive impact on multiple fronts.</div>
         <div class="donation-date">November 11, 2024</div>
         <div class="donation-link">View on X &#8599;</div>
       </a>
-      <a href="https://twitter.com/USA_CTO/status/1867358478085619964" target="_blank" class="donation-card">
+      <a href="https://twitter.com/USA_CTO/status/1867358478085619964" target="_blank" class="donation-card reveal reveal-delay-3">
         <div class="donation-org">Soldiers' Angels</div>
         <div class="donation-amount">$250.00</div>
         <div class="donation-desc">Volunteers work within VA Hospitals across the country to help provide comfort, resources, and activities to veteran patients.</div>
@@ -1042,14 +1330,12 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- TOKENOMICS -->
 <section id="tokenomics">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#128200; TOKENOMICS</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">03 //</span> Tokenomics</h2>
+      <div class="section-stripe"></div>
     </div>
 
     <div class="ca-display reveal">
@@ -1060,23 +1346,27 @@
       </code>
     </div>
 
-    <div class="tokenomics-grid reveal">
-      <div class="token-card">
+    <div class="tokenomics-grid">
+      <div class="token-card reveal">
+        <div class="accent-bar"></div>
         <div class="token-icon">&#128176;</div>
         <div class="token-label">Taxes</div>
         <div class="token-value">0 / 0</div>
       </div>
-      <div class="token-card">
+      <div class="token-card reveal reveal-delay-1">
+        <div class="accent-bar"></div>
         <div class="token-icon">&#128220;</div>
         <div class="token-label">Contract</div>
         <div class="token-value">Renounced</div>
       </div>
-      <div class="token-card">
+      <div class="token-card reveal reveal-delay-2">
+        <div class="accent-bar"></div>
         <div class="token-icon">&#128293;</div>
         <div class="token-label">Liquidity</div>
         <div class="token-value">Burned</div>
       </div>
-      <div class="token-card">
+      <div class="token-card reveal reveal-delay-3">
+        <div class="accent-bar"></div>
         <div class="token-icon">&#127974;</div>
         <div class="token-label">Total Supply</div>
         <div class="token-value">962M</div>
@@ -1085,18 +1375,16 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- HOW TO BUY -->
 <section id="how-to-buy">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#127482;&#127480; HOW TO BUY</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">04 //</span> How to Buy</h2>
+      <div class="section-stripe"></div>
     </div>
 
-    <div class="steps-grid reveal">
-      <div class="step-card">
+    <div class="steps-grid">
+      <div class="step-card reveal">
         <div class="step-number">01</div>
         <div class="step-icon">&#128241;</div>
         <div class="step-title">Download CB Wallet</div>
@@ -1105,13 +1393,13 @@
           <button class="buy-btn">Download</button>
         </a>
       </div>
-      <div class="step-card">
+      <div class="step-card reveal reveal-delay-1">
         <div class="step-number">02</div>
         <div class="step-icon">&#9878;&#65039;</div>
         <div class="step-title">Secure Base ETH</div>
         <p class="step-desc">Purchase Basechain Ethereum (BASE), the currency required for transactions on the Base network where $USA operates.</p>
       </div>
-      <div class="step-card">
+      <div class="step-card reveal reveal-delay-2">
         <div class="step-number">03</div>
         <div class="step-icon">&#127482;&#127480;</div>
         <div class="step-title">Buy $USA</div>
@@ -1124,14 +1412,12 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- MERCH -->
 <section id="merch">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#128085; MERCH</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">05 //</span> Merch</h2>
+      <div class="section-stripe"></div>
     </div>
 
     <div class="merch-banner reveal">
@@ -1147,19 +1433,17 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- SOCIALS / TIKTOK -->
 <section id="socials">
   <div class="container">
     <div class="section-header reveal">
-      <h2>&#127482;&#127480; SOCIALS</h2>
-      <div class="accent-line"></div>
+      <h2><span class="num">06 //</span> Socials</h2>
+      <div class="section-stripe"></div>
     </div>
     <div class="tiktok-embed-wrapper reveal">
       <iframe
         src="https://www.tiktok.com/embed/@based_usa"
-        style="width: 100%; height: 780px; border: none; border-radius: 16px;"
+        style="width: 100%; height: 780px; border: none;"
         allow="encrypted-media"
         allowfullscreen
       ></iframe>
@@ -1167,28 +1451,22 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- FOOTER -->
 <footer>
+  <div class="footer-brand">Based USA</div>
   <div class="footer-socials">
-    <!-- Instagram -->
     <a href="https://www.instagram.com/based_usa/" target="_blank" title="Instagram">
       <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" fill="white"/></svg>
     </a>
-    <!-- TikTok -->
     <a href="https://www.tiktok.com/@based_usa" target="_blank" title="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48v-7.15a8.16 8.16 0 005.58 2.17v-3.48a4.85 4.85 0 01-2-.53z" fill="white" style="fill:white;stroke:none"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48v-7.15a8.16 8.16 0 005.58 2.17v-3.48a4.85 4.85 0 01-2-.53z" fill="white"/></svg>
     </a>
-    <!-- YouTube -->
     <a href="https://www.youtube.com/@BasedUSA" target="_blank" title="YouTube">
       <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="white"/></svg>
     </a>
-    <!-- X / Twitter -->
     <a href="https://x.com/USAonBase" target="_blank" title="X (Twitter)">
       <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"/></svg>
     </a>
-    <!-- Telegram -->
     <a href="https://t.me/BasedUSAPortal" target="_blank" title="Telegram">
       <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" fill="white"/></svg>
     </a>
@@ -1208,14 +1486,82 @@
 </footer>
 
 <script>
-  // Copy to clipboard
+  // ===== WAVING FLAG CANVAS =====
+  (function() {
+    const canvas = document.getElementById('flag-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, time = 0;
+
+    function resize() {
+      w = canvas.width = canvas.offsetWidth;
+      h = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const stripes = 13;
+    const colors = ['#dc2626', '#ffffff'];
+
+    function draw() {
+      time += 0.008;
+      ctx.clearRect(0, 0, w, h);
+
+      const stripeH = h / stripes;
+      for (let i = 0; i < stripes; i++) {
+        ctx.fillStyle = colors[i % 2];
+        for (let x = 0; x < w; x += 4) {
+          const wave = Math.sin((x / w) * 4 + time * 3 + i * 0.15) * 12;
+          const wave2 = Math.sin((x / w) * 2 + time * 2) * 6;
+          ctx.fillRect(x, i * stripeH + wave + wave2, 5, stripeH + 1);
+        }
+      }
+
+      // Blue canton
+      const cantonW = w * 0.4;
+      const cantonH = stripeH * 7;
+      ctx.fillStyle = '#1e3a5f';
+      for (let x = 0; x < cantonW; x += 4) {
+        const wave = Math.sin((x / w) * 4 + time * 3) * 12;
+        const wave2 = Math.sin((x / w) * 2 + time * 2) * 6;
+        ctx.fillRect(x, wave + wave2, 5, cantonH);
+      }
+
+      // Stars
+      ctx.fillStyle = '#ffffff';
+      const starRows = 9;
+      const starCols = 11;
+      for (let row = 0; row < starRows; row++) {
+        const cols = row % 2 === 0 ? 6 : 5;
+        const offsetX = row % 2 === 0 ? 0 : cantonW / 11;
+        for (let col = 0; col < cols; col++) {
+          const sx = offsetX + (col * 2 + 1) * cantonW / 12;
+          const sy = (row + 0.5) * cantonH / starRows;
+          const wave = Math.sin((sx / w) * 4 + time * 3 + row * 0.15) * 12;
+          const wave2 = Math.sin((sx / w) * 2 + time * 2) * 6;
+          ctx.beginPath();
+          ctx.arc(sx, sy + wave + wave2, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // ===== NAV SCROLL EFFECT =====
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 100);
+  });
+
+  // ===== COPY TO CLIPBOARD =====
   function copyToClipboard(text, el) {
     navigator.clipboard.writeText(text).then(() => {
       const btn = el.querySelector('.copy-btn');
       if (btn) {
         const orig = btn.innerHTML;
         btn.innerHTML = '&#10003;';
-        btn.style.color = '#00ff88';
+        btn.style.color = '#22c55e';
         setTimeout(() => {
           btn.innerHTML = orig;
           btn.style.color = '';
@@ -1224,13 +1570,12 @@
     });
   }
 
-  // Fetch donation stats live from blockchain via Alchemy RPC
+  // ===== LIVE DONATION STATS VIA ALCHEMY RPC =====
   const ALCHEMY_RPC = 'https://base-mainnet.g.alchemy.com/v2/jPgI9rOrrp5QjCBIIRW553RCE9xXcNH0';
   const DONATION_WALLET = '0x5a0B634bB1B7Bd1b64996CEc73A41067e6fD3388';
   const TOKEN_CONTRACT = '0xb56d0839998Fd79EFCD15c27cF966250AA58D6D3';
   const PAIR_ADDRESS = '0xfffed65c9fdaf0818867e8b6d841fdb0631bc223';
 
-  // Get cumulative total of all $USA ever received by the donation wallet
   async function getTotalDonations() {
     const res = await fetch(ALCHEMY_RPC, {
       method: 'POST',
@@ -1251,7 +1596,6 @@
       })
     });
     const data = await res.json();
-
     if (data.result && data.result.transfers) {
       let total = 0;
       for (const tx of data.result.transfers) {
@@ -1264,7 +1608,6 @@
 
   async function fetchDonationStats() {
     try {
-      // Fetch total donations and price in parallel
       const [totalDonated, priceRes] = await Promise.all([
         getTotalDonations(),
         fetch(`https://api.dexscreener.com/latest/dex/pairs/base/${PAIR_ADDRESS}`)
@@ -1287,43 +1630,31 @@
       }
     } catch (err) {
       console.error('Failed to fetch donation stats:', err);
-      document.getElementById('donation-usa').textContent = '—';
-      document.getElementById('donation-usd').textContent = '—';
+      document.getElementById('donation-usa').textContent = '\u2014';
+      document.getElementById('donation-usd').textContent = '\u2014';
     }
   }
 
   fetchDonationStats();
   setInterval(fetchDonationStats, 60000);
 
-  // Scroll reveal
+  // ===== SCROLL REVEAL =====
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // Mobile nav
-  const style = document.createElement('style');
-  style.textContent = `
-    @media (max-width: 768px) {
-      .nav-links.show {
-        display: flex !important;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0; right: 0;
-        background: rgba(10, 14, 39, 0.97);
-        padding: 1.5rem 2rem;
-        gap: 1.2rem;
-        border-bottom: 1px solid rgba(30,144,255,0.15);
-      }
-    }
-  `;
-  document.head.appendChild(style);
+  // ===== CLOSE MOBILE NAV ON LINK CLICK =====
+  document.querySelectorAll('#nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('nav-links').classList.remove('show');
+    });
+  });
 </script>
 
 </body>
